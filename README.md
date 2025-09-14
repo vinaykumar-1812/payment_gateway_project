@@ -1,6 +1,6 @@
 # 💳 Payment Gateway Simulation (Flask + SQLite)
 
-This is a mini payment gateway simulation.
+ API Integration for Payment Gateway (Mini Project).
 
 ---
 
