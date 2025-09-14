@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Gateway Simulation</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2C3E50; }
+        input, button { padding: 8px; margin: 5px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 10px; text-align: center; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+    <h1>💳 Payment Gateway Simulation</h1>
+
+    <input type="number" id="amount" placeholder="Enter Amount">
+    <button onclick="makePayment()">Pay Now</button>
+
+    <h2>Transaction History</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Order ID</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody id="transactions">
+            {% for t in transactions %}
+                <tr>
+                    <td>{{t[0]}}</td>
+                    <td>{{t[1]}}</td>
+                    <td>{{t[2]}}</td>
+                    <td>{{t[3]}}</td>
+                    <td>{{t[4]}}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <script>
+        async function makePayment() {
+            const amount = document.getElementById("amount").value;
+            if (!amount) { alert("Enter amount!"); return; }
+
+            const res = await fetch("/create_payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ amount: amount })
+            });
+
+            const data = await res.json();
+
+            const row = `<tr>
+    <td>${data.id}</td>
+    <td>${data.order_id}</td>
+    <td>${data.status}</td>
+    <td>${data.amount}</td>
+    <td>${data.timestamp}</td>
+</tr>`;
+
+
+            document.getElementById("transactions").insertAdjacentHTML("afterbegin", row);
+        }
+    </script>
+</body>
+</html>
